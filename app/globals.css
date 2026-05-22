@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --background: 0 0% 5%;
+    --foreground: 40 30% 94%;
+    --card: 0 0% 8%;
+    --card-foreground: 40 30% 94%;
+    --primary: 41 45% 60%;
+    --primary-foreground: 0 0% 5%;
+    --secondary: 80 8% 42%;
+    --secondary-foreground: 40 30% 94%;
+    --accent: 350 35% 30%;
+    --accent-foreground: 40 30% 94%;
+    --muted: 0 0% 15%;
+    --muted-foreground: 40 15% 70%;
+    --border: 41 30% 35%;
+    --ring: 41 45% 60%;
+    --radius: 0.75rem;
+  }
+
+  * {
+    @apply border-[#3a3528];
+  }
+
+  body {
+    @apply bg-[#0d0d0d] text-[#f5f0e8];
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  ::selection {
+    @apply bg-[#c9a96e]/40 text-[#f5f0e8];
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-[#0d0d0d];
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-[#c9a96e]/40 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-[#c9a96e]/60;
+  }
+}
+
+@layer components {
+  .glass-effect {
+    @apply bg-[#1a1a1a]/60 backdrop-blur-xl border border-white/[0.06];
+  }
+
+  .glass-input {
+    @apply bg-[#1a1a1a]/50 backdrop-blur-md border border-[#3a3528]/60 rounded-lg
+           text-[#f5f0e8] placeholder-[#a09880] px-5 py-4 w-full
+           focus:border-[#c9a96e]/60 focus:ring-1 focus:ring-[#c9a96e]/30
+           focus:outline-none transition-all duration-300;
+  }
+
+  .gold-btn {
+    @apply relative overflow-hidden bg-gradient-to-r from-[#c9a96e] to-[#b8963a]
+           text-[#0d0d0d] font-semibold px-8 py-4 rounded-lg
+           hover:shadow-[0_0_30px_rgba(201,169,110,0.3)]
+           transition-all duration-500 tracking-wide;
+  }
+
+  .gold-btn-outline {
+    @apply relative overflow-hidden border-2 border-[#c9a96e]/70 text-[#c9a96e]
+           font-semibold px-8 py-4 rounded-lg
+           hover:bg-[#c9a96e]/10 hover:shadow-[0_0_30px_rgba(201,169,110,0.2)]
+           transition-all duration-500 tracking-wide;
+  }
+
+  .section-heading {
+    @apply font-serif text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight;
+  }
+
+  .section-subheading {
+    @apply text-[#c9a96e] uppercase tracking-[0.3em] text-sm font-medium;
+  }
+
+  .text-gradient-gold {
+    @apply bg-gradient-to-r from-[#c9a96e] via-[#e0c878] to-[#b8963a] bg-clip-text text-transparent;
+  }
+}
+
+@layer utilities {
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+  }
+
+  @keyframes slow-zoom {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.15); }
+  }
+
+  .animate-slow-zoom {
+    animation: slow-zoom 20s ease-in-out infinite alternate;
+  }
+
+  @keyframes fade-in-up {
+    0% { opacity: 0; transform: translateY(40px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+
+  .animate-fade-in-up {
+    animation: fade-in-up 0.8s ease-out forwards;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  .animate-shimmer {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(201, 169, 110, 0.1) 25%,
+      rgba(201, 169, 110, 0.2) 50%,
+      rgba(201, 169, 110, 0.1) 75%,
+      transparent 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 3s infinite;
+  }
+}
